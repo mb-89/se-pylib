@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run python *work_tickets.py release *)",
+      "Bash(uv run python /root/.claude/skills/se/scripts/work_tickets.py release:*)"
+    ]
+  }
+}
