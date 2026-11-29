@@ -188,3 +188,10 @@ def test_se_script_s_swapped_sets_a_value_for_the_block_and_restores_it_on_an_er
         assert (value, holder.BACKEND) == ("fake", "fake")
         raise RuntimeError
     assert holder.BACKEND == "real"
+
+
+def test_se_script_offers_each_name_its_consumer_uses():
+    """SE's scripts and tests use these names of se_script; a rename breaks the consumer."""
+    used = {"LEVEL_VARIABLE", "LOADING", "LOG_HELP", "dispatch", "level", "loader", "parser", "route",
+            "run", "swapped", "configure"}
+    assert used <= set(dir(se_script))
