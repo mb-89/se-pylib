@@ -2,7 +2,7 @@
 # se-pylib: its version is release.toml's, which a test holds this one to.
 [project]
 name = "se-pylib"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared Python code for every project SE serves."
 readme = "README.md"
 license = "MIT"
