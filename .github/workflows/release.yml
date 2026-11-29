@@ -1,0 +1,36 @@
+# se:template se/software 1.0.0
+# se-pylib's release: on every push to main it cuts the release v<version> that release.toml names,
+# where it does not exist yet, so a push that changes the version cuts it, and it never changes a
+# release that exists. A project pins se-pylib by that tag.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cut the release release.toml names, where it does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -nE 's/^version = "([^"]+)"$/\1/p' release.toml)
+          if [ -z "$version" ]; then
+            echo "::error::release.toml names no version = \"<major>.<minor>.<patch>\""
+            exit 1
+          fi
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "release: v$version exists; nothing to cut"
+          else
+            gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes
+          fi

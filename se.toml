@@ -1,0 +1,19 @@
+# se:template se/software-python-library 1.0.0
+# SE's settings for se-pylib, read when SE works on it: they pin no SE version, so SE works on
+# se-pylib at the SE that runs.
+[project]
+# The commit identity sync sets where the machine sets no public_identity.
+identity = "mb <mb>"
+integration_branch = "main"
+# Every push to the integration branch runs SE's public check first.
+public_check = true
+
+# A landing moves main to the tested landing commit, the integrator's own.
+[integrate]
+landing = "fast-forward"
+
+# The library's tests, with pytest through uv.
+[tests]
+command = ["uv", "run", "pytest", "-q"]
+target_seconds = 30
+limit_seconds = 60

@@ -1,0 +1,25 @@
+# se:template se/software-python-library 1.0.0
+# se-pylib: its version is release.toml's, which a test holds this one to.
+[project]
+name = "se-pylib"
+version = "0.1.0"
+description = "Shared Python code for every project SE serves."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+se-pylib = "se_pylib.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.8,<1"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["hot: meets a real outside service; .github/workflows/hot.yml runs these alone"]
+addopts = "-m 'not hot'"
