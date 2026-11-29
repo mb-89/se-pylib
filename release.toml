@@ -2,4 +2,4 @@
 # se-pylib's release: the version the next release carries. A push to main that changes it cuts
 # the release v<version> (.github/workflows/release.yml); a landing raises it by the kind the field
 # report states.
-version = "0.1.0"
+version = "0.2.0"
